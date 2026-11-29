@@ -46,7 +46,15 @@ cat > "$PLIST" <<PLIST_END
 PLIST_END
 
 launchctl bootout "gui/$UID/$LABEL" 2>/dev/null || true
-launchctl bootstrap "gui/$UID" "$PLIST"
+# A bootout right after a running job exits can leave the domain busy for a moment.
+for attempt in 1 2 3 4 5; do
+	launchctl bootstrap "gui/$UID" "$PLIST" 2>/dev/null && break
+	sleep 1
+done
+if ! launchctl print "gui/$UID/$LABEL" >/dev/null 2>&1; then
+	echo "failed to load $LABEL; run: launchctl bootstrap gui/$UID $PLIST" >&2
+	exit 1
+fi
 
 cat <<DONE
 Installed $DEST and started it as $LABEL.

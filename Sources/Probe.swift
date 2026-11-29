@@ -36,7 +36,7 @@ final class Collector {
         Probe(name: "raid", interval: 15, run: raidProbe),
         Probe(name: "soc", interval: 2, run: socProbe),
         Probe(name: "diskset", interval: 60, run: disksetProbe),
-        Probe(name: "drives", interval: 20, run: drivesProbe),
+        Probe(name: "drives", interval: 60, run: drivesProbe),
     ]
 
     // MARK: Publishing

@@ -58,7 +58,7 @@ struct Probe { let name: String; let interval: TimeInterval; let run: (inout Sna
 ```
 
 Cadences: `cpu/load/mem` and `net` every 1 s, `volumes` 5 s, `soc` 2 s, `raid` 15 s,
-`drives` 20 s. `drives` shells out to `sudo -n /opt/homebrew/bin/smartctl -A /dev/diskX`
+`drives` 60 s. `drives` shells out to `sudo -n /opt/homebrew/bin/smartctl -A /dev/diskX`
 serially for the enumerated drive list; enumerate drives once at start from
 `diskutil list -plist` (internal `disk0` + external physical disks) and refresh the list every 60 s.
 See the shell discipline rules below: no probe may block for longer than its deadline.
@@ -106,7 +106,7 @@ launchd (`probeErrors: []`, live drive temperatures on the card).
 So the only privilege is the passwordless sudo rule, and it already exists here. The app must still
 say so when it is missing: a `drives` probe failure lands in `probeErrors`, and the footer shows it in
 amber, naming the remedy (`/etc/sudoers.d/smartctl` line, as README documents). A denied probe retries
-only on its normal 20 s cadence.
+only on its normal 60 s cadence.
 
 ## Data sources
 
